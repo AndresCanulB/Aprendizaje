@@ -1,0 +1,25 @@
+
+
+
+Constuir la imagen dependiendo si es en produccion o desarrollo:
+
+docker compose -f docker-compose.prod.yml build
+
+Ejecutar la imagen creada:
+
+docker compose -f docker-compose.prod.yml up
+
+
+Construir solo el servicio del compose especifico
+
+docker compose -f docker-compose.prod.yml build app
+
+
+
+Construir en diferentes arquitecturas y publicar en Docker hub
+
+docker buildx build `
+--platform linux/amd64,linux/arm64 `
+-t andrescanulb/teslo-shop-backend:1.0.0 `
+--push .
+

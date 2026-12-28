@@ -1,0 +1,25 @@
+
+Existen 3 tipos de relaciones:
+
+- Uno a muchos
+
+- Uno a uno
+
+- Tablas intermedias (Muchos a muchos)
+
+
+Existen 7 tipos de llaves en PostgreSQL:
+
+- Primary key: Identificador principal, independiente y unico de una tabla
+
+- Composite key: Llave compuesta de varios atributos para formar un identificador unico
+
+- Foreign Key: Identificador que hace referencia a otra tabla
+
+- Super Key: Uno o mas atributos posiblemente irrelevantes que conforman un identificador.
+
+- Candidate Key: Super key importante como posible identificador principal (Cedula)
+
+- Alternate Key: Candidate Key que no fue seleccionada como Primary Key
+
+- Surrogate Key: Identificador artificial que no representa datos del mundo real (IDENTITY).

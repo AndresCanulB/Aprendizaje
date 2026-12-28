@@ -1,0 +1,32 @@
+# Se debe agregar las capas con menos cambios arriba y los que tienen mas cambios abajo
+
+#  /app /usr /lib
+# FROM --platform=linux/amd64 node:19.2-alpine3.16
+FROM --platform=$BUILDPLATFORM node:19.2-alpine3.16
+
+# cd app
+WORKDIR /app
+
+# Se sube el package.json porque sufre menos cambios en el build
+COPY package.json ./
+
+# Instalar dependencias
+RUN npm install
+
+# De aqui en adelante son las capas que mas sufren cambios
+
+# Destino /app
+COPY . .
+
+# Realizar testing
+RUN npm run test
+
+# Eliminar archivos y directorios no necesarios en produccion
+RUN rm -rf tests && rm -rf node_modules
+
+# Instalar solo las dependencias de produccion
+RUN npm install --prod
+
+# Ejecutar comandos
+# Comando run de la imagen
+CMD ["node", "app.js"]

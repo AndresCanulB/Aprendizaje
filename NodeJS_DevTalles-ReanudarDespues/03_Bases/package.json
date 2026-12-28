@@ -1,0 +1,31 @@
+{
+  "name": "03_Bases",
+  "version": "0.0.1",
+  "description": "Esta es mi primera aplicacion real de Node",
+  "main": "app.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node src/app.js",
+    "dev": "nodemon src/app.js"
+  },
+  "keywords": [],
+  "author": "Azur",
+  "license": "ISC",
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "^11.15.1",
+      "onFail": "download"
+    }
+  },
+  "type": "commonjs",
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  },
+  "dependencies": {
+    "axios": "^1.21.1",
+    "get-age": "^1.0.1",
+    "uuid": "^14.0.3",
+    "winston": "^3.19.0"
+  }
+}

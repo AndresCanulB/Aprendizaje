@@ -1,0 +1,98 @@
+Que es NodeJS?
+
+NodeJS es un ambiente de ejecucion para ejecutar Javascript desligado del Navegador Web.
+
+Que lo hace especial?
+
+Es de codigo abierto con el motor V8 de Google y esta diseñado para realizar tareas de E/S (Entrada y Salida) junto con el manejo de archivos de la computadora cliente / servidor.
+
+Caracteristicas:
+
+Asincronia
+
+Modulos nativos y de terceros
+
+Gestion de paquetes con NPM
+
+Construccion de servidores
+
+Escalabilidad
+
+Multiplataforma
+
+-----------------------------------------
+
+NodeJS es no bloqueante (Non-Blocking I/O) gracias a libuv, lo que permite que casi ninguna funcion en Node bloquea la lectura, por lo que podemos tener cientos de peticiones sin bloquear el servidor.
+
+libuv es la libreria que se encarga de manejar las tareas en una cola en segundo plano cuando se trabaja con nodeJS
+
+El Call Stack trabaja como una pila en estructuras de datos 
+
+libuv trabaja como una cola en estructuras de datos
+
+------------------------------------------
+
+Que es I/O?
+
+Se refiere principalmente a la interaccion con el disco duro del sistema.
+
+libuv trabaja como first in / first out, cuando una tarea entra en la cola de libuv, la primera que entra es la primera que sale cuando las tareas sincronicas del CallStack terminen.
+
+----------------------------------------------
+
+Que es Blocking?
+
+Es cuando la ejecucion del codigo debe de esperar a que se complete el proceso pero este a su vez, impide que se sigan ejecutando otras instrucciones en paralelo.
+
+-------------------------------------------------
+
+Javascript es un lenguaje Blocking y Single-threaded, lo que genera que casi la mayor parte del codigo es bloqueante.
+
+---------------------------------------------------
+
+3 Componentes principales de Node:
+
+Dependencias externas
+
+Caracteristicas de C++
+
+Librerias de JS que se conectan con C++ desde nuestro codigo.
+
+----------------------------------------------------------
+
+El Event Loop sigue ciertas reglas
+
+1. Callbacks en el microtask se ejecutan primero.
+
+2. Todos los callbacks dentro del timer queue se ejecutan.
+
+3. Callbacks en el microtask queue (si hay) se ejecutan después de los callback timers, primero tareas en el nextTick queue y luego tareas en el promise queue.
+
+4. Callbacks de I/O se ejecutan.
+
+5. Callbacks en el microtask queue se ejecutan (si hay), y luego promise queue (si hay)
+
+6. Todos los callbacks en el check queue se ejecutan.
+
+7. Callbacks en el microtask se ejecutan después de cada callback en el check queue. (Siguiendo el mismo orden anterior, nextTick y luego promise)
+
+8. Todos los callbacks en el close queue son ejecutados.
+
+9. Por una última vez en el mismo ciclo, los microtask queues son ejecutados de la misma forma, nextTick y luego promise queue.
+
+
+
+
+
+
+Asincronia, Event Loop y Code Execution:
+
+setTimeout( cb1, 0);
+
+Promise.resolve().then( cb2 );
+
+process.nextTick( cb3 );
+
+fs.readFile( 'file.txt' , cb4 );
+
+setImmediate( cb5 );

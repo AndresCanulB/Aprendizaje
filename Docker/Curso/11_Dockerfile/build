@@ -1,0 +1,21 @@
+docker build `
+-t andrescanulb/cron-ticker:bengala `
+.
+
+docker container run -d andrescanulb/cron-ticker:pantera
+
+docker exec -it dd4 /bin/sh
+
+
+
+# Creacion de diferentes builds para arquitecturas
+
+docker buildx create --name mybuilder --driver docker-container --bootstrap
+
+# Crear y subir una imagen con multiples arquitecturas
+
+docker buildx build `
+--platform linux/amd64,linux/arm64,linux/arm/v7,linux/arm64/v8 `
+-t andrescanulb/cron-ticker:latest --push .
+
+docker buildx imagetools inspect andrescanulb/cron-ticker:bengala

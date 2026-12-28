@@ -1,0 +1,109 @@
+{
+  // Versión del esquema de configuraciones de depuración de VS Code (siempre "0.2.0").
+  // Nota: launch.json usa formato JSONC, por lo que soporta comentarios nativamente.
+  "version": "0.2.0",
+  "configurations": [
+    // =========================================================================
+    // 1. MODO DEV — Equivalente a: "dev": "tsx watch src/app.ts"
+    // =========================================================================
+    {
+      // Nombre visible en el menú desplegable de "Run and Debug" (Ctrl+Shift+D).
+      "name": "Debug: dev (tsx watch)",
+
+      // Usa el depurador nativo de Node.js incluido en VS Code (js-debug).
+      "type": "node",
+
+      // "launch" inicia el proceso desde cero; "attach" se conectaría a uno ya abierto.
+      "request": "launch",
+
+      // Invocamos directamente el CLI de tsx dentro de node_modules con Node.
+      // ¿Por qué así en lugar de usar "runtimeExecutable": "pnpm"?
+      // 1) Es 100% multiplataforma (evita problemas con wrappers .cmd/.ps1 en Windows).
+      // 2) No depende del gestor de paquetes (funciona igual con pnpm, npm o yarn).
+      // 3) Evita conflictos de NODE_OPTIONS con ejecutables empaquetados como pnpm.exe.
+      "program": "${workspaceFolder}/node_modules/tsx/dist/cli.mjs",
+
+      // Argumentos idénticos al script "dev" de package.json.
+      // Para reutilizar en otro proyecto: solo cambia "src/app.ts" por tu archivo de entrada.
+      "args": ["watch", "src/app.ts"],
+
+      // Directorio de trabajo: raíz del proyecto para resolver rutas relativas y tsconfig.json.
+      "cwd": "${workspaceFolder}",
+
+      // tsx en modo "watch" lanza un proceso hijo de Node cada vez que guardas un archivo.
+      // Con esta opción, VS Code reconecta automáticamente los breakpoints en cada recarga.
+      "autoAttachChildProcesses": true,
+
+      // Ejecuta en la terminal integrada para ver colores ANSI, logs limpios y reiniciar con Enter.
+      "console": "integratedTerminal",
+
+      // Evita que VS Code abra automáticamente la pestaña "Debug Console" (que quedaría vacía).
+      "internalConsoleOptions": "neverOpen",
+
+      // Al avanzar paso a paso (Step Into / F11), omite módulos internos de Node y librerías
+      // externas (como el código interno de tsx) para mantenerte siempre en tu código fuente.
+      "skipFiles": [
+        "<node_internals>/**",
+        "${workspaceFolder}/node_modules/**"
+      ]
+    },
+
+    // =========================================================================
+    // 2. MODO TEST — Equivalente a: "test": "jest --runInBand"
+    // =========================================================================
+    {
+      "name": "Debug: test (jest)",
+      "type": "node",
+      "request": "launch",
+
+      // Ejecuta el binario JS de Jest directamente con Node (portable en Windows/Mac/Linux).
+      // Para reutilizar en otro proyecto con Jest, esta ruta no cambia.
+      "program": "${workspaceFolder}/node_modules/jest/bin/jest.js",
+
+      // "--runInBand" ejecuta los tests de forma secuencial en el mismo proceso.
+      // Es indispensable al depurar para que los breakpoints se detengan de forma confiable
+      // sin crear múltiples workers en paralelo.
+      "args": ["--runInBand"],
+
+      "cwd": "${workspaceFolder}",
+
+      // Muestra la salida formateada y con colores de Jest en la terminal integrada.
+      "console": "integratedTerminal",
+      "internalConsoleOptions": "neverOpen",
+
+      // Ignora los archivos internos de Node y de Jest al depurar paso a paso.
+      "skipFiles": [
+        "<node_internals>/**",
+        "${workspaceFolder}/node_modules/**"
+      ]
+    },
+
+    // =========================================================================
+    // 3. MODO TEST:WATCH — Equivalente a: "test:watch": "jest --watch --runInBand"
+    // =========================================================================
+    {
+      "name": "Debug: test:watch (jest)",
+      "type": "node",
+      "request": "launch",
+
+      // Mismo binario de Jest que en el modo test.
+      "program": "${workspaceFolder}/node_modules/jest/bin/jest.js",
+
+      // "--watch" mantiene Jest escuchando cambios y "--runInBand" mantiene la ejecución
+      // en un solo proceso para que los breakpoints funcionen en cada re-ejecución.
+      "args": ["--watch", "--runInBand"],
+
+      "cwd": "${workspaceFolder}",
+
+      // OBLIGATORIO en modo watch: la terminal integrada permite usar los atajos interactivos
+      // de Jest (como 'a', 'p', 'f', 'q'), algo que la Debug Console no soporta.
+      "console": "integratedTerminal",
+      "internalConsoleOptions": "neverOpen",
+
+      "skipFiles": [
+        "<node_internals>/**",
+        "${workspaceFolder}/node_modules/**"
+      ]
+    }
+  ]
+}
